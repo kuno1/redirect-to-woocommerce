@@ -5,8 +5,12 @@
  * @author Kunoichi INC
  */
 
-// Only redirect.
-defined( 'ABSPATH' ) || die();
+// Bail out if WordPress is not loaded (e.g. CLI tools like PHPUnit/PHPCS that
+// require vendor/autoload.php outside of WordPress). Returning instead of die()
+// keeps the autoloading process alive.
+if ( ! function_exists( 'add_action' ) ) {
+	return;
+}
 
 // If already loaded, simply return.
 if ( defined( 'REDIRECT_TO_WOOCOMMERCE' ) ) {
