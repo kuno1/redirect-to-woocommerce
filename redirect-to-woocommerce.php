@@ -22,7 +22,7 @@ define( 'REDIRECT_TO_WOOCOMMERCE', true );
  * Add redirect_to field.
  */
 function redirect_to_woocommerce_input_field() {
-	$redirect_to = trim( filter_input( INPUT_GET, 'redirect_to' ) );
+	$redirect_to = trim( (string) filter_input( INPUT_GET, 'redirect_to' ) );
 	if ( $redirect_to ) {
 		printf( '<input type="hidden" name="redirect" value="%s" />', esc_attr( $redirect_to ) );
 	}
